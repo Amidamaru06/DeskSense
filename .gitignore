@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build output (micro:bit firmware is generated from source)
+*.hex
+
+# Local data and secrets
+*.db
+*.sqlite3
+.env
+
+# Personal learning notes
+.vibe-wise/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
