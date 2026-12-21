@@ -13,21 +13,7 @@
 Every student knows the routine: walk the whole library looking for a free desk. DeskSense puts a small sensor node on each desk. A status light shows at a glance whether the desk is taken, and the data is collected on a central server for a live dashboard.
 
 ## How it works
-
-```mermaid
-flowchart LR
-    P[Person at desk] -->|ultrasonic echo| S[HC-SR04 sensor]
-    S -->|distance| M["micro:bit V2<br/>decides desk state"]
-    MIC[Built-in microphone] -->|noise level| M
-    BA[Button A] -->|reserve| M
-    BB[Button B] -->|mark free| M
-    M -->|blink pattern| L[Status LED]
-    M -->|R / F letter| D[5x5 LED display]
-    M -->|state + noise, once per second| PI[Raspberry Pi 5]
-    PI -.->|3.3V power| M
-    PI --> DB[(Storage)]
-    DB --> W[Web dashboard]
-```
+![DeskSense architecture](docs/architecture.png)
 
 1. The **ultrasonic sensor** measures the distance to whoever is sitting at the desk.
 2. The **micro:bit** turns those readings into a desk state and shows it on the status LED and its own display. It does this by itself, so the desk keeps working even if the Pi or the link fails.
