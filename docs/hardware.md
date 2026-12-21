@@ -39,11 +39,3 @@ Both pins are in the inner column of the Pi's 40-pin header (odd-numbered pins).
 | G | GND (black) |
 | V | 3V3 (red) |
 | S | P8 (IO) |
-
-## Safety notes
-
-- **Never connect the Pi's 5V pins (physical pins 2 and 4) to the micro:bit or the breakout board.** The micro:bit runs on 3.3V.
-- Power the HC-SR04 from 3.3V only. At 5V its Echo output is 5V, which can damage 3.3V inputs.
-- Shut down and unplug the Pi (`sudo shutdown now`) before changing wiring.
-- Remove or insert the micro:bit only with the power off.
-- Holding the micro:bit V2 reset button for several seconds puts it into a power-off sleep mode. Tap it once to wake it.
