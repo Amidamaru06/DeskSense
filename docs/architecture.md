@@ -20,7 +20,7 @@ States: `free`, `occupied`, `away`, `reserved`.
 
 | State | Status LED | Display |
 |---|---|---|
-| occupied, reserved (button A)| On, R|
+| occupied, reserved (button A)| On |R|
 | away | Slow blink | |
 | free (button B) | Fast blink | F |
 | free | Fast blink | |
