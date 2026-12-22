@@ -7,11 +7,6 @@
 ![Python](https://img.shields.io/badge/language-Python%20%2F%20MicroPython-3776AB)
 
 ---
-
-## The problem
-
-Every student knows the routine: walk the whole library looking for a free desk. DeskSense puts a small sensor node on each desk. A status light shows at a glance whether the desk is taken, and the data is collected on a central server for a live dashboard.
-
 ## How it works
 ![DeskSense architecture](docs/architecture.png)
 
@@ -39,7 +34,7 @@ The device uses a single-colour LED, so states are shown with blink patterns. Th
 | **Occupied** | On | |
 | **Away**: someone just left (30 s) | Slow blink | |
 | **Reserved**: button A (10 min) | Slow blink | **R** |
-| **Free**: marked with button B | Fast blink | **F** |
+| **Free**: button B | Fast blink | **F** |
 | **Free** | Fast blink | |
 | **Fault or no power** | Off | |
 
@@ -55,15 +50,6 @@ The device uses a single-colour LED, so states are shown with blink patterns. Th
 | Female-female jumper wires | Connections |
 
 Full wiring and safety notes: [docs/hardware.md](docs/hardware.md).
-
-## Development workflow
-
-The micro:bit is powered from the Pi's 3.3V pin and programmed **over Bluetooth**, with no USB cable.
-
-1. Write MicroPython code in [python.microbit.org](https://python.microbit.org) on a laptop.
-2. **Save** to get a `.hex` file.
-3. Transfer the `.hex` to a phone.
-4. Flash it with the official **micro:bit** app (**Send to micro:bit**). Put the micro:bit into pairing mode if asked: hold **A + B**, tap **reset**, keep holding until the pattern appears.
 
 ## Repository structure
 
