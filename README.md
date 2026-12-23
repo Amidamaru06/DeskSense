@@ -7,7 +7,9 @@
 ![Python](https://img.shields.io/badge/language-Python%20%2F%20MicroPython-3776AB)
 
 ---
+
 ## How it works
+
 ![DeskSense architecture](docs/architecture.png)
 
 1. The **ultrasonic sensor** measures the distance to whoever is sitting at the desk.
@@ -27,37 +29,25 @@
 
 ### Status light and display
 
-The device uses a single-colour LED, so states are shown with blink patterns. The micro:bit's own display shows a letter for button actions.
+The device uses a single-colour LED, so states are shown with blink patterns. The micro:bit's own display shows a letter for the current state.
 
 | State | Status LED | micro:bit display |
 |---|---|---|
-| **Occupied** | On | |
-| **Away**: someone just left (30 s) | Slow blink | |
+| **Occupied** | On | **O** |
+| **Away**: someone just left (2 min) | Slow blink | **A** |
 | **Reserved**: button A (10 min) | Slow blink | **R** |
-| **Free**: button B | Fast blink | **F** |
-| **Free** | Fast blink | |
+| **Free** (also straight away with button B) | Fast blink | **F** |
 | **Fault or no power** | Off | |
 
-## Hardware
-
-| Component | Role |
-|---|---|
-| BBC micro:bit V2 | Edge sensor node: desk state logic, microphone, buttons, display |
-| micro:bit breakout board (IO / 3V3 / GND headers) | Access to micro:bit pins |
-| HC-SR04 ultrasonic sensor | Detects a person at the desk |
-| Keyestudio LED module | Status light |
-| Raspberry Pi 5 (Raspberry Pi OS Lite, headless) | Powers the node; gateway, storage and dashboard |
-| Female-female jumper wires | Connections |
-
-Full wiring and safety notes: [docs/hardware.md](docs/hardware.md).
 
 ## Repository structure
 
 ```
 .
-├── microbit/          # MicroPython code for the sensor node
-├── pi/                # Raspberry Pi gateway, storage and dashboard
+├── microbit/            # MicroPython code for the sensor node
+├── pi/                  # Raspberry Pi gateway, storage and dashboard
 └── docs/
     ├── architecture.md  # Components, desk state logic, messages
+    ├── architecture.png # System diagram
     └── hardware.md      # Wiring tables and safety notes
 ```

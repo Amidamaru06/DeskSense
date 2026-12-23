@@ -13,7 +13,3 @@ MicroPython code for the BBC micro:bit V2.
 - Report the state and noise level to the Pi once per second
 
 See [docs/architecture.md](../docs/architecture.md) for the logic and [docs/hardware.md](../docs/hardware.md) for wiring.
-
-## Flashing
-
-Open `main.py` in [python.microbit.org](https://python.microbit.org), save the `.hex`, and send it with the micro:bit phone app. See the main [README](../README.md#development-workflow).

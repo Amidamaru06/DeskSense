@@ -14,7 +14,7 @@ The board provides **3.3V only** (no 5V).
 
 The micro:bit is inserted with the **LED matrix and buttons A/B facing the header pins**.
 
-## Power: Raspberry Pi 5 → micro:bit
+## Power: Raspberry Pi 5 to micro:bit
 
 | Raspberry Pi 5 pin | Function | Breakout board |
 |---|---|---|
