@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="5">
+  <title>DeskSense</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>DeskSense</h1>
+  </header>
+
+  <main>
+    <section id="status" class="{{ desk.state }}">
+      <h2>{{ desk.state }}</h2>
+      <p>{{ desk.message }}</p>
+    </section>
+
+    <section id="numbers">
+      <article>
+        <h3>Occupied today</h3>
+        <p>{{ desk.occupied_today }}</p>
+      </article>
+      <article>
+        <h3>Noise (0–255)</h3>
+        <p>{{ desk.noise }}</p>
+      </article>
+    </section>
+
+    <section id="history">
+      <h2>Recent changes</h2>
+      <ul>
+        {% for time, state in desk.history %}
+        <li class="{{ state }}">{{ state }} <time>{{ time }}</time></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

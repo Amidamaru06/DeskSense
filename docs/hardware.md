@@ -23,6 +23,14 @@ The micro:bit is inserted with the **LED matrix and buttons A/B facing the heade
 
 Both pins are in the inner column of the Pi's 40-pin header (odd-numbered pins). Run `pinout` on the Pi to view the full map.
 
+## Data link: micro:bit to Raspberry Pi 5
+
+| Breakout board | Raspberry Pi 5 pin | Function |
+|---|---|---|
+| P0 (IO) | Pin 10 (GPIO 15) | micro:bit sends, Pi receives |
+
+Pin 10 is directly beside pin 9. The same column also holds the 5V pins (2 and 4), which must never be connected to the micro:bit.
+
 ## Ultrasonic sensor (HC-SR04)
 
 | Sensor pin | Breakout board |

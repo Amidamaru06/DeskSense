@@ -31,9 +31,24 @@ States: `free`, `occupied`, `away`, `reserved`.
 
 ## Report to the Pi
 
-Once per second the micro:bit prints one line of text, `state,noise`, for example `occupied,45`:
+Once per second the micro:bit sends one line of text over a serial wire (UART, 115200 baud), `state,noise`, for example `occupied,45`:
 
 - the desk **state** (`free` / `occupied` / `away` / `reserved`)
 - the **noise level** from the built-in microphone (0–255)
 
 `away` and `reserved` look the same on the status LED, but they are reported separately so the dashboard can tell them apart.
+
+## Storage (Raspberry Pi)
+
+`receiver.py` checks each message, ignores broken ones, and writes to a SQLite database with two tables:
+
+| Table | Contents | Written |
+|---|---|---|
+| `readings` | time, state, noise | Only when the state changes |
+| `status` | time of the last message, noise | On every change and every 5 seconds, always the same single row |
+
+If no message arrives for 30 seconds, the desk counts as **offline**. The gap is also saved in `readings`, so it is not counted as occupied time.
+
+## Dashboard
+
+`dashboard.py` reads the database and fills in the HTML page on the server, so the page needs no JavaScript. The page reloads itself every 5 seconds and shows the current state, the time occupied today, the latest noise level and the last 10 changes.

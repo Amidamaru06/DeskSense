@@ -93,6 +93,8 @@ class Desk:
         return letters[self.state]
 
 
+uart.init(baudrate=115200, tx=pin0)
+
 desk = Desk()
 last_report = 0
 
@@ -114,7 +116,7 @@ while True:
 
     if now - last_report >= report_every_ms:
         noise = microphone.sound_level()
-        print(desk.state + "," + str(noise))
+        uart.write(desk.state + "," + str(noise) + "\n")
         last_report = now
 
     sleep(50)
